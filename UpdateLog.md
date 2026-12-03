@@ -1,3 +1,10 @@
+ - **2026-12-03**
+>**English**  
+>1.Remove the VoiceBox
+>
+>**中文**  
+>1. 移除了VoiceBox
+
  - **2026-10-21**
 >**English**  
 >1. Fixed errors in a boss fight, a Mythic+ key or a rated match, where Blizzard restricts group details (secret values): Manage view, description tooltip, list tooltip, leader class color and class/spec icons. Restricted members are left out; Blizzard's role icons still show.  

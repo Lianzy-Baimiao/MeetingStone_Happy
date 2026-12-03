@@ -253,31 +253,31 @@ function CreatePanel:OnInitialize()
         Score:SetMinMaxValues(0, 4000)
     end
 
-    local VoiceBox = LFGListFrame.EntryCreation.VoiceChat.EditBox do
-        VoiceItemLevelWidget:SetScript('OnShow', function(VoiceItemLevelWidget)
-            VoiceBox:ClearAllPoints()
-            VoiceBox:SetParent(VoiceItemLevelWidget)
-            VoiceBox:SetPoint('TOP', Score, 'BOTTOM', 0, -3)
-			--与其他条件同步大小
-            VoiceBox:SetSize(84, 18)
-        end)
-        VoiceBox:SetScript('OnTextChanged', nil)
-        VoiceBox:SetScript('OnEditFocusLost', nil)
+    -- local VoiceBox = LFGListFrame.EntryCreation.VoiceChat.EditBox do
+    --     VoiceItemLevelWidget:SetScript('OnShow', function(VoiceItemLevelWidget)
+    --         VoiceBox:ClearAllPoints()
+    --         VoiceBox:SetParent(VoiceItemLevelWidget)
+    --         VoiceBox:SetPoint('TOP', Score, 'BOTTOM', 0, -3)
+	-- 		--与其他条件同步大小
+    --         VoiceBox:SetSize(84, 18)
+    --     end)
+    --     VoiceBox:SetScript('OnTextChanged', nil)
+    --     VoiceBox:SetScript('OnEditFocusLost', nil)
 
-        local label = VoiceBox:CreateFontString(nil, 'OVERLAY', 'GameFontHighlight')
-        label:SetPoint('RIGHT', VoiceBox, 'LEFT', -8, 0)
-        label:SetText(L['语音聊天'])
+    --     local label = VoiceBox:CreateFontString(nil, 'OVERLAY', 'GameFontHighlight')
+    --     label:SetPoint('RIGHT', VoiceBox, 'LEFT', -8, 0)
+    --     label:SetText(L['语音聊天'])
 
-        VoiceBox:SetScript('OnEnable', function()
-            label:SetAlpha(1)
-        end)
-        VoiceBox:SetScript('OnDisable', function()
-            label:SetAlpha(0.5)
-        end)
+    --     VoiceBox:SetScript('OnEnable', function()
+    --         label:SetAlpha(1)
+    --     end)
+    --     VoiceBox:SetScript('OnDisable', function()
+    --         label:SetAlpha(0.5)
+    --     end)
 
-        VoiceBox.Instructions:Hide()
-        VoiceBox.Instructions.Show = nop
-    end
+    --     VoiceBox.Instructions:Hide()
+    --     VoiceBox.Instructions.Show = nop
+    -- end
 
     local PrivateGroup = CreateFrame('CheckButton', nil, VoiceItemLevelWidget) do
         PrivateGroup:SetNormalTexture([[Interface\Buttons\UI-CheckBox-Up]])
@@ -286,7 +286,7 @@ function CreatePanel:OnInitialize()
         PrivateGroup:SetCheckedTexture([[Interface\Buttons\UI-CheckBox-Check]])
         PrivateGroup:SetDisabledCheckedTexture([[Interface\Buttons\UI-CheckBox-Check-Disabled]])
         PrivateGroup:SetSize(22, 22)
-        PrivateGroup:SetPoint('TOPLEFT', VoiceBox, 'BOTTOMLEFT', -68, 0)
+        PrivateGroup:SetPoint('TOPLEFT', Score, 'BOTTOMLEFT', -68, 0)
         local text = PrivateGroup:CreateFontString(nil, 'ARTWORK')
         text:SetPoint('LEFT', PrivateGroup, 'RIGHT', 2, 0)
         PrivateGroup:SetFontString(text)
@@ -305,7 +305,7 @@ function CreatePanel:OnInitialize()
         CrossFactionGroup:SetCheckedTexture([[Interface\Buttons\UI-CheckBox-Check]])
         CrossFactionGroup:SetDisabledCheckedTexture([[Interface\Buttons\UI-CheckBox-Check-Disabled]])
         CrossFactionGroup:SetSize(22, 22)
-        CrossFactionGroup:SetPoint('TOPLEFT', VoiceBox, 'BOTTOMLEFT',10 , 0)
+        CrossFactionGroup:SetPoint('TOPLEFT', Score, 'BOTTOMLEFT',10 , 0)
         local text = CrossFactionGroup:CreateFontString(nil, 'ARTWORK')
         text:SetPoint('LEFT', CrossFactionGroup, 'RIGHT', 2, 0)
         CrossFactionGroup:SetFontString(text)
@@ -470,7 +470,7 @@ function CreatePanel:OnInitialize()
 
     self.TitleBox = TitleBox
     self.SummaryBox = LFGListFrame.EntryCreation.Description.EditBox
-    self.VoiceBox = VoiceBox
+    --self.VoiceBox = VoiceBox
     self.ItemLevel = ItemLevel
     self.CreateButton = CreateButton
     self.DisbandButton = DisbandButton
@@ -490,7 +490,7 @@ function CreatePanel:OnInitialize()
     self:RegisterInputBox(self.SummaryBox)
     self:RegisterInputBox(ItemLevel)
     self:RegisterInputBox(Score)
-    self:RegisterInputBox(VoiceBox)
+    --self:RegisterInputBox(VoiceBox)
 
     self:RegisterEvent('LFG_LIST_ACTIVE_ENTRY_UPDATE')
     self:RegisterEvent('LFG_LIST_AVAILABILITY_UPDATE')
@@ -540,7 +540,7 @@ function CreatePanel:UpdateControlState()
 		end
 	end
     self.ItemLevel:SetEnabled(editable)
-    self.VoiceBox:SetEnabled(editable)
+    --self.VoiceBox:SetEnabled(editable)
     self.TitleBox:SetEnabled(editable)
     self.SummaryBox:SetEnabled(editable)
     --self.HonorLevel:SetEnabled(editable and IsUseHonorLevel(activityItem and activityItem.activityId))
